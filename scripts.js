@@ -3,15 +3,27 @@
 
 // this
 
-function testThis(){
-  return this
+function testThis() {
+    return this;
 }
-console.log(testThis)
+console.log(testThis);
 
+// closure dave gray youtube invoke a function خودش کال‌کنه بدون نوشتن 
 
+const credit = num => {
+    let x = num;
+    console.log(x);
+    const result = () => {
+        const l = x > 1 ? console.log(`Crrdit is = ${x -= 1 }`) : console.log('Declined');
+    };
+    return result;
+};
+const r = credit(3);
+console.log(r);
+r();
+r();
+r();
 
-
-// closure
 function outer() {
     let name = "Ali";
     function inner() {
